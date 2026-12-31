@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mf-bg: #F4F7FA;
+  --mf-sidebar: #101D2B;
+  --mf-sidebar-elevated: #172A3A;
+  --mf-accent: #0D9488;
+  --mf-accent-light: #14B8A6;
+  --mf-card: #FFFFFF;
+  --mf-text: #172B3A;
+  --mf-muted: #657789;
+  --mf-border: #E7EDF2;
+  color-scheme: light;
+}
+
+.dark {
+  --mf-bg: #0B141E;
+  --mf-sidebar: #091119;
+  --mf-sidebar-elevated: #122130;
+  --mf-card: #111E2C;
+  --mf-text: #E9EFF5;
+  --mf-muted: #93A5B8;
+  --mf-border: #1F3245;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--mf-bg);
+    color: var(--mf-text);
+  }
+
+  /* Tabular numerals for clean financial & stock alignment */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Refined custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 128, 150, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 148, 136, 0.55);
+}
+
+/* Print styles for invoices & reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+body { margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid #0D9488; outline-offset: 3px; }
+.mf-page { animation: page-enter 220ms cubic-bezier(.16,1,.3,1) both; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+.mf-surface { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.mf-surface:hover { border-color: color-mix(in srgb, var(--mf-accent) 25%, var(--mf-border)); box-shadow: 0 5px 18px rgba(16,29,43,.055); }
+.mf-hero { position: relative; isolation: isolate; overflow: hidden; background: #101D2B; color: white; }
+.mf-hero-art { position: absolute; inset: 0 0 0 auto; width: 47%; height: 100%; z-index: -1; pointer-events: none; }
+.mf-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1; background: linear-gradient(90deg, #101D2B 38%, transparent 75%); }
+.mf-hero .mf-button { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.09); color: #fff; }
+.mf-hero a:first-child .mf-button { background: #2DD4BF; color: #101D2B; border-color: transparent; }
+.mf-hero .mf-button:hover { background: rgba(255,255,255,.16); }
+.mf-hero a:first-child .mf-button:hover { background: #5EEAD4; }
+.dark .text-mf-muted { color: #A2B2C3; }
+.dark .text-mf-accent { color: #5EEAD4; }
+.recharts-default-tooltip { background: var(--mf-card) !important; border-color: var(--mf-border) !important; color: var(--mf-text) !important; border-radius: 12px; }
+.recharts-legend-item-text { color: var(--mf-muted) !important; }
+.mf-badge { animation: badge-enter 160ms ease-out both; }
+@keyframes badge-enter { from { opacity: .7; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+.mf-table tbody td { vertical-align: middle; }
+.mf-table tbody tr:last-child { border-bottom: 0; }
+[role="status"] { animation-timing-function: cubic-bezier(.16,1,.3,1) !important; }
+.mf-table thead { background: color-mix(in srgb, var(--mf-bg) 75%, var(--mf-card)); }
+.mf-table th { letter-spacing: .055em; }
+.mf-table tbody tr { transition: background-color 150ms ease; }
+.mf-table tbody tr:hover { background: color-mix(in srgb, var(--mf-accent) 5%, var(--mf-card)); }
+.mf-button { transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease; }
+.mf-button:not(:disabled):active { transform: scale(.97); }
+.mf-button:not(:disabled):hover { box-shadow: 0 3px 9px rgba(16,29,43,.12); }
+.mf-nav-icon { transition: transform 160ms ease, color 160ms ease; }
+.group:hover .mf-nav-icon { transform: translateX(2px); }
+@media (max-width: 640px) { .mf-hero-art { width: 55%; opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
